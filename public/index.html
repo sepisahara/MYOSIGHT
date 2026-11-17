@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MYOSIGHT Chord Sync</title>
+<style>
+:root{--bg:#fafaf8;--fg:#1c1c1e;--mut:#8a8a8e;--ac:#e8590c;--card:#fff;--bd:#e5e5e0}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#f2f2f0;--mut:#8e8e93;--card:#1e1e1e;--bd:#2c2c2c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:auto;padding:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.18em;font-size:18px}
+.logo svg{width:34px;height:34px;color:var(--ac)}
+.home{text-align:center;padding-top:14vh}.home .logo{justify-content:center;font-size:26px;margin-bottom:6px}.home .logo svg{width:52px;height:52px}
+.home p{color:var(--mut);margin:0 0 32px}
+button,input{font:inherit;color:inherit}
+.btn{display:block;width:100%;padding:16px;margin:10px 0;border-radius:14px;border:1px solid var(--bd);background:var(--card);font-weight:600}
+.btn.p{background:var(--ac);color:#fff;border:0}
+.sm{padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card)}.sm.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+input[type=search],input[type=text],input[type=password]{width:100%;padding:13px;border-radius:12px;border:1px solid var(--bd);background:var(--card)}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.res{max-height:34vh;overflow:auto;border:1px solid var(--bd);border-radius:12px;background:var(--card);margin-top:6px}
+.it{padding:10px 12px;border-bottom:1px solid var(--bd);cursor:pointer}.it:last-child{border:0}.it.sel{background:rgba(232,89,12,.12)}
+.it small{color:var(--mut)}.mut{color:var(--mut);font-size:13px}
+#song{font-family:ui-monospace,Menlo,monospace;white-space:pre;overflow-x:auto;line-height:1.5;padding:8px 2px;margin:0}
+.c{color:var(--ac);font-weight:700}.h{font-weight:700;opacity:.7}
+.hide{display:none}h2{font-size:18px;margin:8px 0 2px}
+</style></head><body><div class="wrap">
+
+<div id="home" class="home">
+  <div class="logo"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M44 6l6 6-3 3-2-2-14 14c3 3 3 8-1 12-3 3-6 3-8 5-4 4-9 6-14 1s-3-10 1-14c2-2 2-5 5-8 4-4 9-4 12-1L41 8z"/><circle cx="19" cy="45" r="3" fill="var(--bg)"/></svg>MYOSIGHT</div>
+  <p>Live chord sync untuk band</p>
+  <button class="btn p" onclick="go('leader')">🎸 Leader</button>
+  <button class="btn" onclick="go('mate')">🎧 Bandmate</button>
+</div>
+
+<div id="app" class="hide">
+  <div class="bar"><div class="logo" style="font-size:14px"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M44 6l6 6-3 3-2-2-14 14c3 3 3 8-1 12-3 3-6 3-8 5-4 4-9 6-14 1s-3-10 1-14c2-2 2-5 5-8 4-4 9-4 12-1L41 8z"/></svg>MYOSIGHT</div>
+    <span id="status" class="mut"></span></div>
+
+  <div id="ldr" class="hide">
+    <div class="mut" id="mates"></div>
+    <input id="q" type="search" placeholder="Taip nama artis / tajuk lagu…" autocomplete="off">
+    <div class="row"><button class="sm on" id="tabS" onclick="tab('s')">Carian</button><button class="sm" id="tabF" onclick="tab('f')">⭐ Kegemaran</button></div>
+    <div id="res" class="res"></div>
+    <div class="row">
+      <span class="mut">Key</span><button class="sm" onclick="tp(-1)">−</button><b id="keyv">0</b><button class="sm" onclick="tp(1)">+</button>
+      <button class="sm" id="simp" onclick="simp()">Mudah</button>
+      <button class="sm" id="fav" onclick="fav()">☆ Simpan</button>
+    </div>
+  </div>
+
+  <h2 id="ttl">Menunggu leader…</h2><div class="mut" id="src"></div>
+  <div class="row" style="position:sticky;top:0;background:var(--bg);padding:6px 0">
+    <button class="sm" onclick="fs(-1)">A−</button><button class="sm" onclick="fs(1)">A+</button>
+    <button class="sm" id="as" onclick="auto()">▶ Auto-scroll</button>
+    <input id="spd" type="range" min="1" max="8" value="2" style="width:90px">
+  </div>
+  <pre id="song"></pre>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id),L=localStorage;
+let role,st=null,lastV=0,size=+L.fs||15,timer,sel,results=[];
+const myId=L.mid||(L.mid=Math.random().toString(36).slice(2,9));
+const N=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"],F={Db:"C#",Eb:"D#",Gb:"F#",Ab:"G#",Bb:"A#"};
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const isCh=t=>/^([A-G][#b]?)(maj|min|dim|aug|sus|add|m|M|\d|[+\-()#b])*(\/[A-G][#b]?)?$/.test(t)||/^[|%]+$/.test(t);
+function tr(t,n,s){const m=t.match(/^([A-G][#b]?)(.*?)(?:\/([A-G][#b]?))?$/);if(!m)return t;
+ const mv=r=>{r=F[r]||r;const i=N.indexOf(r);return i<0?r:N[(i+n+120)%12]};
+ let q=m[2];if(s)q=/^(m(?!aj)|min)/.test(q)?"m":"";return mv(m[1])+q+(m[3]&&!s?"/"+mv(m[3]):"")}
+function render(){ if(!st)return;
+ $("ttl").textContent=st.title;$("src").textContent=new URL(st.url).hostname.replace("www.","")+(role=="leader"?"":" · ikut leader");
+ $("keyv").textContent=(st.tr>0?"+":"")+st.tr;$("simp").classList.toggle("on",!!st.simple);
+ if(role=="leader")$("fav").textContent=favs().some(f=>f.url==st.url)?"★ Disimpan":"☆ Simpan";
+ $("song").innerHTML=st.text.split("\n").map(l=>{const tk=l.trim().split(/\s+/);
+  if(l.trim()&&tk.every(isCh))return '<span class="c">'+esc(l.replace(/\S+/g,t=>t[0]=="|"||t[0]=="%"?t:tr(t,st.tr,st.simple)))+'</span>';
+  return /^\s*\[.+\]\s*$/.test(l)?'<span class="h">'+esc(l)+'</span>':esc(l)}).join("\n");
+ $("song").style.fontSize=size+"px"}
+function go(r){role=r;start()}
+function start(){$("home").classList.add("hide");$("app").classList.remove("hide");
+ if(role=="leader"){$("ldr").classList.remove("hide");tab("s")}
+ const name="Bandmate-"+myId.slice(0,3);
+ const poll=async()=>{try{const d=await(await fetch(`/api/sync?id=${role=="mate"?myId:""}&name=${encodeURIComponent(name)}${role=="leader"?"&who=1":""}`)).json();
+  $("status").textContent="🟢 Live";
+  if(role=="leader"&&d.mates)$("mates").textContent=d.mates.length?"Bandmate online: "+d.mates.join(", "):"Tiada bandmate online";
+  if(role=="mate"&&d.state&&d.state.v!==lastV){lastV=d.state.v;st=d.state;render()}
+  }catch{$("status").textContent="🔴 Offline"}setTimeout(poll,role=="mate"?1500:3000)};poll()}
+async function push(){render();await fetch("/api/sync",{method:"POST",body:JSON.stringify({state:st})})}
+function tp(n){if(st){st.tr+=n;push()}}function simp(){if(st){st.simple=!st.simple;push()}}
+async function load(url,i){document.querySelectorAll(".it").forEach((e,j)=>e.classList.toggle("sel",j==i));$("ttl").textContent="Memuatkan…";
+ const r=await fetch("/api/chord?url="+encodeURIComponent(url));if(!r.ok){$("ttl").textContent=await r.text();return}
+ const d=await r.json();st={title:d.title,url:d.url,text:d.text,tr:0,simple:false};push()}
+let deb;$("q")?.addEventListener("input",e=>{clearTimeout(deb);tab("s");deb=setTimeout(()=>search(e.target.value),350)});
+async function search(q){if(q.trim().length<3){$("res").innerHTML="";return}
+ $("res").innerHTML='<div class="it mut">Mencari…</div>';
+ try{const r=await fetch("/api/search?q="+encodeURIComponent(q));
+  if(!r.ok){$("res").innerHTML='<div class="it mut">⚠️ '+esc(await r.text())+'</div>';return}
+  results=await r.json()}catch(e){$("res").innerHTML='<div class="it mut">⚠️ '+esc(String(e))+'</div>';return}
+ showRes(results.map(r=>({...r})))}
+function showRes(a){$("res").innerHTML=a.length?a.map((r,i)=>`<div class="it" data-i="${i}"><b>${esc(r.title)}</b><br><small>${r.source}${r.key?" · Key "+esc(r.key):""}${r.tempo?" · "+r.tempo+" BPM":""}</small></div>`).join(""):'<div class="it mut">Tiada hasil</div>';
+ $("res").querySelectorAll(".it[data-i]").forEach(e=>e.onclick=()=>{const r=a[e.dataset.i];
+  if(r.text){st={title:r.title,url:r.url,text:r.text,tr:0,simple:false};push()}else load(r.url,+e.dataset.i)})}
+const favs=()=>JSON.parse(L.favs||"[]");
+function fav(){if(!st)return;let f=favs();f=f.some(x=>x.url==st.url)?f.filter(x=>x.url!=st.url):[...f,{title:st.title,url:st.url,source:new URL(st.url).hostname,text:st.text}];L.favs=JSON.stringify(f);render();if($("tabF").classList.contains("on"))tab("f")}
+function tab(t){$("tabS").classList.toggle("on",t=="s");$("tabF").classList.toggle("on",t=="f");
+ if(t=="f")showRes(favs());else showRes(results)}
+function fs(n){size=Math.min(34,Math.max(10,size+n*2));L.fs=size;render()}
+function auto(){if(timer){clearInterval(timer);timer=0;$("as").textContent="▶ Auto-scroll";return}
+ $("as").textContent="⏸ Berhenti";timer=setInterval(()=>scrollBy(0,+$("spd").value*.5),50)}
+</script></body></html>
