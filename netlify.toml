@@ -1,0 +1,9 @@
+[build]
+  command = "node scripts/changelog.mjs && node scripts/config.mjs"
+  publish = "public"
+  functions = "netlify/functions"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

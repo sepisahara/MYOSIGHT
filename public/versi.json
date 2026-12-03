@@ -1,0 +1,66 @@
+{
+  "_cara": "Dijana automatik daripada CHANGELOG.md semasa deploy. Jangan sunting fail ini; sunting CHANGELOG.md di GitHub. Versi dan tarikh pada entri paling atas dipaparkan pada skrin pembuka dan dalam Tetapan.",
+  "nota": [
+    {
+      "versi": "2.3.1",
+      "tarikh": "4 Dis 2026",
+      "catatan": [
+        "Ciptaan Sendiri: fail .mp3 dalam folder ciptaan kini dibaca. Lagu dipadankan dengan fail .txt yang sama nama (contoh Bangkit.mp3 dan Bangkit.txt), dan pemain audio dengan butang main/jeda, bar seek dan masa muncul pada lembaran chord, sama seperti pemain YouTube",
+        "Lagu yang hanya ada .mp3 (tanpa chord) atau hanya .txt (tanpa audio) juga dipaparkan dalam senarai",
+        "Audio berhenti sendiri bila keluar dari lagu atau bertukar lagu"
+      ]
+    },
+    {
+      "versi": "2.3.0",
+      "tarikh": "3 Dis 2026",
+      "catatan": [
+        "Ciptaan Sendiri: kad \"EXTERNAL LINK & CIPTAAN SENDIRI\" kini ada tab untuk lagu ciptaan band. Fail .txt dalam folder ciptaan di GitHub dibaca terus dan muncul tanpa deploy semula, dengan chord, transpose, auto-scroll dan zoom dua jari seperti lembaran dalam talian",
+        "Folder ciptaan dengan fail contoh dan panduan format",
+        "Pemain muzik: suasana cuaca bertukar setiap kali lagu bertukar (senja, malam, pagi, hujan, salji, pelangi) dengan animasi hujan, salji, burung, bulan, matahari dan lampu bandar",
+        "Pemain muzik: papan kawalan tersembunyi secara lalai, dibuka dengan butang di sebelah hati, dan tutup sendiri selepas 5 saat tanpa sentuhan",
+        "Kredit pencipta dengan pautan Instagram dan TikTok di skrin utama",
+        "Giliran seterusnya tidak lagi menyalin hasil carian: lagu yang dipilih bermula dahulu, selebihnya dicadangkan berdasarkan lagu yang sedang dimainkan (genre, suasana dan artis berkaitan), tanpa versi pendua dan tanpa mengulang lagu dalam sesi yang sama",
+        "Skrin monitor dalam pemain tidak boleh disentuh, logo dan tajuk YouTube dibuang, serta ditapis supaya serasi dengan lukisan",
+        "PWA dibuka skrin penuh dari atas hingga bawah (pasang semula app untuk menerima perubahan ini)"
+      ]
+    },
+    {
+      "versi": "2.2.0",
+      "tarikh": "3 Dis 2026",
+      "catatan": [
+        "Intro animation hanya dimainkan bila app dibuka semula, tidak lagi diulang setiap kali kembali ke menu utama",
+        "Tetapan lama kelajuan dan kelantangan pemain dipulihkan ke lalai, kerana kawalannya sudah dibuang",
+        "Zoom dua jari lebih stabil: halaman tidak melompat dan baris di bawah jari kekal, serta serasi dengan Safari iOS",
+        "Kelajuan auto-scroll 1 hingga 5 diselaraskan supaya paras 5 setara kelajuan lalai lama",
+        "Bar bawah Music: \"Analisis\" ditukar kepada \"Diagnostik Genre\"",
+        "Skrin gelap kini hitam penuh termasuk bar status, dan kerja latar dikurangkan untuk jimat bateri",
+        "Diagnostik Genre dengan AI: lagu yang tak dikenali dikategorikan oleh AI, serta butang Analisis AI untuk ringkasan citarasa muzik (perlu ANTHROPIC_API_KEY di Netlify)",
+        "CHANGELOG.md sebagai sumber nota versi yang boleh disunting di GitHub"
+      ]
+    },
+    {
+      "versi": "2.1.0",
+      "tarikh": "28 Nov 2026",
+      "catatan": [
+        "Pemain muzik baharu bergaya bilik lofi",
+        "Analisis genre muzik",
+        "Hati kegemaran dan bintang level pada halaman lirik",
+        "Auto-scroll 0-5 di sebelah watermark",
+        "Zoom dua jari untuk saiz tulisan",
+        "Bahagian lagu di hujung lirik",
+        "Panel tetapan terapung dipadatkan, tanpa tab",
+        "Skrin gelap lebih jimat bateri",
+        "Butang + Key dibetulkan"
+      ]
+    },
+    {
+      "versi": "2.0.0",
+      "tarikh": "26 Nov 2026",
+      "catatan": [
+        "Logo dan tema baharu",
+        "MYOSIGHT MUSIC: streaming, playlist dan radio",
+        "Butang Pasang App"
+      ]
+    }
+  ]
+}
