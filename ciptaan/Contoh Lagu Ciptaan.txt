@@ -1,0 +1,36 @@
+Judul: Contoh Lagu Ciptaan
+Artis: MYOSIGHT
+Key: G
+Tempo: 96
+Kapo: 0
+---
+
+[Intro]
+G   D   Em   C
+
+[Verse 1]
+G                D
+Ini baris pertama lirik contoh
+Em               C
+Letak kord tepat di atas suku kata
+G                D
+Aplikasi baca fail ini sendiri
+Em        C          D
+Kord bertukar warna, boleh ubah key
+
+[Chorus]
+C         G
+Naikkan key dengan butang tambah
+D                Em
+Skrol sendiri, cubit untuk besarkan
+C         G
+Tulis lagu anda di Notepad
+D            G
+Upload ke GitHub, terus muncul
+
+[Bridge]
+Em   D   C   G
+Em   D   C   D
+
+[Outro]
+G   D   Em   C   G
