@@ -6,18 +6,18 @@ Kapo: 0
 ---
 
 [Intro]
-A
+Am
 
 [Verse]
-A                  Dm
+Am                 Dm
 Selalu ku mengharapkan
 G                 C
 Kau akan segera pulang
-F                   Bm
+F                   B
 Kau balik seperti dulu
 E
 Menghapuskan rindu
-E                     A
+E                     Am
 Yang sering menghantuiku
 
 [Pre Chorus]
@@ -25,7 +25,7 @@ Dm       G
 Semenjak kau datang
 C      F
 Di hatiku sayang
-Dm          E    A
+Dm          E    Am
 Semua resahku hilang
 
 Dm     G
@@ -38,20 +38,20 @@ Menyerahkan cinta
 Semudah kata
 
 [Chorus]
-A      Dm
+Am     Dm
 Kudambakan cinta
 G          C
 Indah seperti dulu
-F          Bm     
+F          B     
 Kerna cintaku tak 
          E
 Pernah rasa jemu
 
-A      Dm
+Am     Dm
 Biar hati bimbang
 G         C
 Aku terus menunggu
-F         Bm         
+F         B         
 Dan aku tahu kau tak 
    E
 Pernah jauh
@@ -59,15 +59,15 @@ Pernah jauh
 Kau di hatiku
 
 [Solo]
-A Dm A Dm
-A Dm F E
+Am Dm Am Dm
+Am Dm F E
 
 [Pre Chorus]
 Dm      G
 Di hari yang datang
 C         F
 Janganlah kau ulang
-Dm    E        A
+Dm    E        Am
 Lukai hatiku sayang
 
 Dm      G
@@ -89,11 +89,11 @@ Kerna cintaku tak mudah
       E
 Rasa jemu
 
-A      Dm
+Am      Dm
 Biar hati bimbang
 G         C
 Aku terus menunggu
-F         Bm         
+F         B         
 Dan aku tahu kau tak 
    E
 Pernah jauh
@@ -101,4 +101,4 @@ Pernah jauh
 Kau di hatiku
 
 [Outro]
-A A A A
+Am Am Am
