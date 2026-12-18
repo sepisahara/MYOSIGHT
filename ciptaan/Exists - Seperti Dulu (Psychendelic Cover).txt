@@ -1,6 +1,6 @@
 Judul: Seperti Dulu (Psychendelic Cover)
 Artis: Exists
-Key: A
+Key: A Major
 Tempo: 115
 Kapo: 0
 ---
@@ -81,10 +81,10 @@ Sekelip mata
 
 [Chorus]
              Dm
-Aku inginkan cinta
+Ku inginkan cinta
 G         C
 Kita seperti dulu
-F                 Bm           
+F                 B           
 Kerna cintaku tak mudah 
       E
 Rasa jemu
@@ -97,7 +97,7 @@ F         B
 Dan aku tahu kau tak 
    E
 Pernah jauh
-           A
+           Am
 Kau di hatiku
 
 [Outro]
