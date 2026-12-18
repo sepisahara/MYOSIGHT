@@ -18,6 +18,7 @@ Kau duduk memerhati
    D                 A
 Dunia yang semakin gila
 
+[Verse 2]
                   Bm
 Sisa kata tak terucap
 E                   A
@@ -27,27 +28,26 @@ Kau mencari titik noktah
      D                   A
 Tapi tak jumpa di mana-mana
 
-[Pre-Chorus]
+[Chorus]
          D
 Tak perlukan pentas,
                         C#m
 Untuk jiwa muda bangkit naik
-  F#m                  Bm
+                       Bm
 Dari hujung selatan ke utara
    D               A
 Gelombang ini bangkit
 
-[Chorus]
              D
 Cahaya ini jadi saksi
                    C#m
 Pada bayangan yang tersisa
-F#m                     Bm
+                        Bm
 Undur balik pada sudut paksi
     D             A
 Biarkan ditelan masa
 
-[Verse 2]
+[Pre-Chorus]
                   Bm
 Teh tarik di atas meja
 E                 A
@@ -57,22 +57,21 @@ Mungkin esok ada makna
    D            A
 Atau teruskan ulang
 
-[Pre-Chorus]
+[Chorus]
          D
 Tak perlukan pentas,
                         C#m
 Untuk jiwa muda bangkit naik
-  F#m                  Bm
+                       Bm
 Dari hujung selatan ke utara
    D               A
 Gelombang ini bangkit
 
-[Chorus]
              D
 Cahaya ini jadi saksi
                    C#m
 Pada bayangan yang tersisa
-F#m                     Bm
+                       Bm
 Undur balik pada sudut paksi
     D             A
 Biarkan ditelan masa
@@ -80,22 +79,22 @@ Biarkan ditelan masa
 [Guitar Solo]
 D C#m Bm E A
 
-[Pre-Chorus]
+[Hook]
          D
 Tak perlukan pentas,
                         C#m
 Untuk jiwa muda bangkit naik
-  F#m                  Bm
+                       Bm
 Dari hujung selatan ke utara
    D               A
 Gelombang ini bangkit
 
-[Chorus]
+[Final Chorus]
              D
 Cahaya ini jadi saksi
                    C#m
 Pada bayangan yang tersisa
-F#m                     Bm
+                        Bm
 Undur balik pada sudut paksi
     D             A
 Biarkan ditelan masa
